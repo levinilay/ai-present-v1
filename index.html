@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://source.unsplash.com https://images.unsplash.com data:; connect-src 'self' https://source.unsplash.com; form-action 'self'; upgrade-insecure-requests">
+    <title>AI Presentation Creator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Video Background with Presentations Transition -->
+        <div class="video-background">
+            <div class="presentations-grid" id="presentationsGrid"></div>
+            <div class="video-overlay"></div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <nav class="nav">
+                <div class="logo">AI Present</div>
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#about">About</a>
+                    <a href="signin.html"><button class="login-btn">Sign In</button></a>
+                </div>
+            </nav>
+
+            <main class="hero">
+                <h1 class="hero-title">
+                    Create Stunning Presentations
+                    <br>
+                    <span class="gradient-text">with AI Power</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Transform your ideas into professional presentations instantly.
+                    <br>
+                    Use AI prompts to create stunning presentations and flash cards - we'll handle the rest.
+                </p>
+
+                <div class="cta-buttons">
+                    <a href="signin.html" class="primary-btn" id="startBtn">
+                        <span>Start Now</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">✨</div>
+                        <div class="feature-text">AI-Powered</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-text">Lightning Fast</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🎨</div>
+                        <div class="feature-text">Beautiful Designs</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">📚</div>
+                        <div class="feature-text">Flash Cards</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

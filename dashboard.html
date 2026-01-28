@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://source.unsplash.com https://images.unsplash.com data:; connect-src 'self' https://source.unsplash.com; form-action 'self'; upgrade-insecure-requests">
+    <title>Dashboard - AI Presentation Creator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="dashboard-nav">
+            <div class="nav-brand">
+                <a href="index.html" class="logo">AI Present</a>
+            </div>
+            <div class="nav-user">
+                <span id="userName"></span>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <div class="dashboard-header">
+                <h1>Create Your Presentation</h1>
+                <p>Use AI to generate professional presentations from your prompts or files</p>
+            </div>
+
+            <!-- Tool Tabs -->
+            <div class="tool-tabs">
+                <button class="tool-tab active" data-tool="presentation">
+                    <span>📊</span> Presentation
+                </button>
+                <button class="tool-tab" data-tool="flashcard">
+                    <span>📚</span> Flash Cards
+                </button>
+            </div>
+
+            <!-- Presentation Creation Panel -->
+            <div class="creation-panel" id="presentationPanel">
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="promptInput">Enter 3-5 words about your topic</label>
+                        <textarea 
+                            id="promptInput" 
+                            placeholder="e.g., AI in education future"
+                            rows="2"
+                        ></textarea>
+                        <small style="color: #6b7280; font-size: 12px; margin-top: 4px; display: block;">
+                            Just type a few words - we'll create a full professional presentation automatically!
+                        </small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fileInput">Or upload a file (PDF, DOCX, TXT)</label>
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <input type="file" id="fileInput" accept=".pdf,.docx,.txt" style="display: none;">
+                            <svg width="48" height="48" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17.5 12.5V15.8333C17.5 16.2754 17.3244 16.6993 17.0118 17.0118C16.6993 17.3244 16.2754 17.5 15.8333 17.5H4.16667C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333V12.5M14.1667 6.66667L10 2.5M10 2.5L5.83333 6.66667M10 2.5V12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <p>Click to upload or drag and drop</p>
+                            <span class="file-name" id="fileName"></span>
+                        </div>
+                    </div>
+
+                    <button class="generate-btn" id="generateBtn">
+                        <span>Generate Presentation</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 2.5V17.5M2.5 10H17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    
+                </div>
+
+                <div class="presentation-preview" id="presentationPreview" style="display: none;">
+                    <div class="preview-header">
+                        <h2>Your Presentation</h2>
+                        <div class="preview-actions">
+                            <button class="action-btn" id="downloadBtn">Download</button>
+                            <button class="action-btn" id="shareBtn">Share</button>
+                        </div>
+                    </div>
+                    <div class="slides-container" id="slidesContainer"></div>
+                </div>
+
+                <div class="loading-state" id="loadingState" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>AI is creating your presentation...</p>
+                </div>
+            </div>
+
+            <!-- Flash Card Creation Panel -->
+            <div class="creation-panel" id="flashcardPanel" style="display: none;">
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="flashcardPromptInput">Enter topic or subject for flash cards</label>
+                        <textarea 
+                            id="flashcardPromptInput" 
+                            placeholder="e.g., Spanish vocabulary, Math formulas, History dates, Science facts"
+                            rows="2"
+                        ></textarea>
+                        <small style="color: #6b7280; font-size: 12px; margin-top: 4px; display: block;">
+                            Enter a topic and we'll create interactive flash cards for you to study!
+                        </small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="flashcardFileInput">Or upload a PDF/DOCX/TXT file</label>
+                        <div class="file-upload-area" id="flashcardFileUploadArea">
+                            <input type="file" id="flashcardFileInput" accept=".pdf,.docx,.txt" style="display: none;">
+                            <svg width="48" height="48" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17.5 12.5V15.8333C17.5 16.2754 17.3244 16.6993 17.0118 17.0118C16.6993 17.3244 16.2754 17.5 15.8333 17.5H4.16667C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333V12.5M14.1667 6.66667L10 2.5M10 2.5L5.83333 6.66667M10 2.5V12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <p>Click to upload or drag and drop</p>
+                            <span class="file-name" id="flashcardFileName"></span>
+                        </div>
+                    </div>
+
+                    <button class="generate-btn" id="generateFlashcardBtn">
+                        <span>Generate Flash Cards</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 2.5V17.5M2.5 10H17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="flashcard-display" id="flashcardDisplay" style="display: none;">
+                    <div class="flashcard-header-display">
+                        <h2 id="flashcardTopicTitle">Flash Cards</h2>
+                        <div class="flashcard-stats">
+                            <span id="flashcardCount">0 cards</span>
+                        </div>
+                    </div>
+
+                    <div class="flashcard-viewer">
+                        <div class="flashcard-controls">
+                            <button class="flashcard-nav-btn" id="flashcardPrevBtn" disabled>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                Previous
+                            </button>
+                            <span class="flashcard-counter" id="flashcardCounter">1 / 1</span>
+                            <button class="flashcard-nav-btn" id="flashcardNextBtn">
+                                Next
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="flashcard-container-view">
+                            <div class="flashcard-card" id="currentFlashcardCard">
+                                <div class="flashcard-side front" id="flashcardFrontSide">
+                                    <div class="flashcard-label">Question</div>
+                                    <div class="flashcard-content-text" id="flashcardQuestionText"></div>
+                                </div>
+                                <div class="flashcard-side back" id="flashcardBackSide" style="display: none;">
+                                    <div class="flashcard-label">Answer</div>
+                                    <div class="flashcard-content-text" id="flashcardAnswerText"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flashcard-actions">
+                            <button class="flip-card-btn" id="flipFlashcardBtn">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M10 2.5L17.5 10L10 17.5M2.5 10H17.5" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                Flip Card
+                            </button>
+                            <button class="reset-btn" id="resetFlashcardBtn">New Topic</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loading-state" id="flashcardLoadingState" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>AI is creating your flash cards...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="smart-generator.js"></script>
+    <script src="flashcard-generator.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

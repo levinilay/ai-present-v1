@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://source.unsplash.com https://images.unsplash.com data:; connect-src 'self' https://source.unsplash.com; form-action 'self'; upgrade-insecure-requests">
+    <title>Sign Up - AI Presentation Creator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-background">
+            <div class="presentations-grid" id="presentationsGrid"></div>
+            <div class="video-overlay"></div>
+        </div>
+
+        <div class="auth-content">
+            <div class="auth-card">
+                <a href="index.html" class="back-link">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Back to Home
+                </a>
+                
+                <div class="auth-header">
+                    <h1>Create Account</h1>
+                    <p>Start creating amazing presentations today</p>
+                </div>
+
+                <form class="auth-form" id="signupForm">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" name="name" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" name="email" placeholder="your@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" name="password" placeholder="Create a strong password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" name="confirmPassword" placeholder="Confirm your password" required>
+                    </div>
+
+                    <!-- Plan Selection -->
+                    <div class="plan-selection">
+                        <label class="plan-selection-label">Choose Your Plan</label>
+                        <div class="plans-container">
+                            <div class="plan-option" data-plan="regular">
+                                <input type="radio" name="plan" id="plan-regular" value="regular" checked>
+                                <label for="plan-regular" class="plan-card">
+                                    <div class="plan-header">
+                                        <h3>Regular</h3>
+                                        <div class="plan-badge free-badge">Free</div>
+                                    </div>
+                                    <div class="plan-price">
+                                        <span class="price-amount">$0</span>
+                                        <span class="price-period">/month</span>
+                                    </div>
+                                    <ul class="plan-features">
+                                        <li>✓ Basic AI presentations</li>
+                                        <li>✓ 10 presentations/month</li>
+                                        <li>✓ Standard templates</li>
+                                        <li>✓ Community support</li>
+                                    </ul>
+                                </label>
+                            </div>
+
+                            <div class="plan-option" data-plan="pro">
+                                <input type="radio" name="plan" id="plan-pro" value="pro">
+                                <label for="plan-pro" class="plan-card plan-card-pro">
+                                    <div class="plan-header">
+                                        <h3>Pro</h3>
+                                        <div class="plan-badge pro-badge">Popular</div>
+                                    </div>
+                                    <div class="plan-price">
+                                        <span class="price-amount">$4.99</span>
+                                        <span class="price-period">/month</span>
+                                    </div>
+                                    <ul class="plan-features">
+                                        <li>✓ Unlimited AI presentations</li>
+                                        <li>✓ Unlimited presentations/month</li>
+                                        <li>✓ Premium templates</li>
+                                        <li>✓ Priority support</li>
+                                        <li>✓ Advanced AI features</li>
+                                        <li>✓ Export to PDF/PPT</li>
+                                    </ul>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="terms" required>
+                            <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="auth-submit-btn" id="submitBtn">Create Account</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="signin.html">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
